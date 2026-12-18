@@ -1,0 +1,61 @@
+# Aegis-Bio Decision Tree Rules — Flight Crew Physiological Data for Crew State Monitoring
+# Config: feature_selection=False (k=None), max_depth=5, min_samples_leaf=20, class_weight='balanced', ccp_alpha=0.001, random_state=42
+# Active tree split features (8): hr_bpm, hr_bpm_z, hr_bpm_delta, resp_rate_bpm, resp_rate_bpm_z, resp_rate_bpm_delta, gsr_slope, gsr_slope_delta
+# Exported input vector (14): hr_bpm, hr_bpm_z, hr_bpm_delta, hrv_rmssd, hrv_rmssd_z, hrv_rmssd_delta, resp_rate_bpm, resp_rate_bpm_z, resp_rate_bpm_delta, resp_amp_z, gsr_slope, gsr_slope_z, gsr_slope_delta, gsr_std_z
+# Classes: Baseline (0), Active Event (1)
+
+|--- hr_bpm <= 58.8068
+|   |--- hr_bpm_delta <= -5.4832
+|   |   |--- hr_bpm_z <= -1.2575
+|   |   |   |--- class: Active Event (1)
+|   |   |--- hr_bpm_z >  -1.2575
+|   |   |   |--- class: Baseline (0)
+|   |--- hr_bpm_delta >  -5.4832
+|   |   |--- class: Active Event (1)
+|--- hr_bpm >  58.8068
+|   |--- gsr_slope <= 0.3509
+|   |   |--- gsr_slope <= -0.2616
+|   |   |   |--- hr_bpm <= 75.7438
+|   |   |   |   |--- hr_bpm_z <= -0.5708
+|   |   |   |   |   |--- class: Active Event (1)
+|   |   |   |   |--- hr_bpm_z >  -0.5708
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |   |--- hr_bpm >  75.7438
+|   |   |   |   |--- hr_bpm_z <= 1.3445
+|   |   |   |   |   |--- class: Active Event (1)
+|   |   |   |   |--- hr_bpm_z >  1.3445
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |--- gsr_slope >  -0.2616
+|   |   |   |--- resp_rate_bpm <= 11.8382
+|   |   |   |   |--- resp_rate_bpm_z <= -1.2885
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |   |   |--- resp_rate_bpm_z >  -1.2885
+|   |   |   |   |   |--- class: Active Event (1)
+|   |   |   |--- resp_rate_bpm >  11.8382
+|   |   |   |   |--- hr_bpm_delta <= -2.3537
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |   |   |--- hr_bpm_delta >  -2.3537
+|   |   |   |   |   |--- class: Baseline (0)
+|   |--- gsr_slope >  0.3509
+|   |   |--- hr_bpm <= 75.1862
+|   |   |   |--- resp_rate_bpm <= 21.0748
+|   |   |   |   |--- hr_bpm_delta <= 3.9605
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |   |   |--- hr_bpm_delta >  3.9605
+|   |   |   |   |   |--- class: Active Event (1)
+|   |   |   |--- resp_rate_bpm >  21.0748
+|   |   |   |   |--- resp_rate_bpm_delta <= 3.2063
+|   |   |   |   |   |--- class: Active Event (1)
+|   |   |   |   |--- resp_rate_bpm_delta >  3.2063
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |--- hr_bpm >  75.1862
+|   |   |   |--- resp_rate_bpm <= 24.7111
+|   |   |   |   |--- gsr_slope_delta <= 9.8442
+|   |   |   |   |   |--- class: Active Event (1)
+|   |   |   |   |--- gsr_slope_delta >  9.8442
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |   |--- resp_rate_bpm >  24.7111
+|   |   |   |   |--- resp_rate_bpm_z <= -0.1548
+|   |   |   |   |   |--- class: Baseline (0)
+|   |   |   |   |--- resp_rate_bpm_z >  -0.1548
+|   |   |   |   |   |--- class: Active Event (1)

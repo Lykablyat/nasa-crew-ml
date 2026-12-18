@@ -1,0 +1,13 @@
+# Aegis-Bio Decision Tree Rules — OSD-656-v2
+# Config: feature_selection=True (k=10), max_depth=2, min_samples_leaf=3, random_state=42
+# Active tree split features (2): s100a12_concentration_npq, tnfsf12_concentration_npq
+# Exported input vector (10): fgf2_concentration_npq, hgf_concentration_npq, il12p70_concentration_npq, il18_concentration_npq, il36a_concentration_npq, mmp8_concentration_npq, mpo_concentration_npq, s100a12_concentration_npq, tnfsf12_concentration_npq, wnt16_concentration_npq
+# Classes: pre-flight (0), post-flight (1)
+
+|--- tnfsf12_concentration_npq <= 10.7651
+|   |--- class: pre-flight (0)
+|--- tnfsf12_concentration_npq >  10.7651
+|   |--- s100a12_concentration_npq <= 5.4157
+|   |   |--- class: pre-flight (0)
+|   |--- s100a12_concentration_npq >  5.4157
+|   |   |--- class: post-flight (1)

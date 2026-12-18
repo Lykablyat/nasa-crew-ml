@@ -1,0 +1,501 @@
+{
+  "generated_at_utc": "2026-11-30T21:52:49.051786+00:00",
+  "dataset_id": "Flight Crew Physiological Data for Crew State Monitoring",
+  "slug": "flight_crew_physiological_data_for_crew_state_monitoring",
+  "is_simulated": false,
+  "warning": null,
+  "schema_type": "multi_crew_physio_1hz",
+  "cv_strategy": "LeaveOneGroupOut",
+  "group_column": "crew_id",
+  "n_samples": 26219,
+  "n_classes": 2,
+  "class_names": {
+    "0": "Baseline",
+    "1": "Active Event"
+  },
+  "label_mapping": {
+    "Baseline": 0,
+    "Active Event": 1
+  },
+  "winning_config": {
+    "use_feature_selection": false,
+    "k": null,
+    "max_depth": 5,
+    "min_samples_leaf": 20,
+    "class_weight": "balanced",
+    "ccp_alpha": 0.001,
+    "random_state": 42
+  },
+  "aggregate_metrics": {
+    "accuracy": 0.4814447538044929,
+    "precision": 0.16217833632555356,
+    "recall": 0.4750219106047327,
+    "f1": 0.24180236448806602,
+    "confusion_matrix": [
+      [
+        10455,
+        11200
+      ],
+      [
+        2396,
+        2168
+      ]
+    ],
+    "mean_fold_accuracy": 0.49633770425006113,
+    "mean_fold_f1": 0.21913673517299456
+  },
+  "per_fold_metrics": [
+    {
+      "held_out_group": "5",
+      "n_train": 21370,
+      "n_test": 4849,
+      "accuracy": 0.48834811301299236,
+      "precision": 0.2329467939972715,
+      "recall": 0.746448087431694,
+      "f1": 0.3550818819859631,
+      "confusion_matrix": [
+        [
+          1685,
+          2249
+        ],
+        [
+          232,
+          683
+        ]
+      ],
+      "selected_features_k": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "hrv_rmssd_z",
+        "hrv_rmssd_delta",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "resp_amp_z",
+        "gsr_slope",
+        "gsr_slope_z",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "tree_split_features": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "gsr_slope",
+        "gsr_slope_delta"
+      ],
+      "fold": 1
+    },
+    {
+      "held_out_group": "6",
+      "n_train": 21369,
+      "n_test": 4850,
+      "accuracy": 0.5977319587628867,
+      "precision": 0.13139204545454544,
+      "recall": 0.20262869660460023,
+      "f1": 0.15941404566996983,
+      "confusion_matrix": [
+        [
+          2714,
+          1223
+        ],
+        [
+          728,
+          185
+        ]
+      ],
+      "selected_features_k": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "hrv_rmssd_z",
+        "hrv_rmssd_delta",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "resp_amp_z",
+        "gsr_slope",
+        "gsr_slope_z",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "tree_split_features": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "resp_rate_bpm",
+        "gsr_slope",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "fold": 2
+    },
+    {
+      "held_out_group": "9",
+      "n_train": 20300,
+      "n_test": 5919,
+      "accuracy": 0.27217435377597565,
+      "precision": 0.15268595041322314,
+      "recall": 0.781183932346723,
+      "f1": 0.25544417559626686,
+      "confusion_matrix": [
+        [
+          872,
+          4101
+        ],
+        [
+          207,
+          739
+        ]
+      ],
+      "selected_features_k": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "hrv_rmssd_z",
+        "hrv_rmssd_delta",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "resp_amp_z",
+        "gsr_slope",
+        "gsr_slope_z",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "tree_split_features": [
+        "hr_bpm",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "gsr_slope",
+        "gsr_slope_delta"
+      ],
+      "fold": 3
+    },
+    {
+      "held_out_group": "10",
+      "n_train": 20304,
+      "n_test": 5915,
+      "accuracy": 0.391039729501268,
+      "precision": 0.13268698060941828,
+      "recall": 0.5042105263157894,
+      "f1": 0.2100877192982456,
+      "confusion_matrix": [
+        [
+          1834,
+          3131
+        ],
+        [
+          471,
+          479
+        ]
+      ],
+      "selected_features_k": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "hrv_rmssd_z",
+        "hrv_rmssd_delta",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "resp_amp_z",
+        "gsr_slope",
+        "gsr_slope_z",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "tree_split_features": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "resp_amp_z",
+        "gsr_slope",
+        "gsr_slope_z",
+        "gsr_slope_delta"
+      ],
+      "fold": 4
+    },
+    {
+      "held_out_group": "11",
+      "n_train": 21533,
+      "n_test": 4686,
+      "accuracy": 0.7323943661971831,
+      "precision": 0.14186851211072665,
+      "recall": 0.09761904761904762,
+      "f1": 0.1156558533145275,
+      "confusion_matrix": [
+        [
+          3350,
+          496
+        ],
+        [
+          758,
+          82
+        ]
+      ],
+      "selected_features_k": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "hrv_rmssd",
+        "hrv_rmssd_z",
+        "hrv_rmssd_delta",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "resp_amp_z",
+        "gsr_slope",
+        "gsr_slope_z",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "tree_split_features": [
+        "hr_bpm",
+        "hr_bpm_z",
+        "hr_bpm_delta",
+        "resp_rate_bpm",
+        "resp_rate_bpm_z",
+        "resp_rate_bpm_delta",
+        "gsr_slope_delta",
+        "gsr_std_z"
+      ],
+      "fold": 5
+    }
+  ],
+  "selected_features_k": [
+    "hr_bpm",
+    "hr_bpm_z",
+    "hr_bpm_delta",
+    "hrv_rmssd",
+    "hrv_rmssd_z",
+    "hrv_rmssd_delta",
+    "resp_rate_bpm",
+    "resp_rate_bpm_z",
+    "resp_rate_bpm_delta",
+    "resp_amp_z",
+    "gsr_slope",
+    "gsr_slope_z",
+    "gsr_slope_delta",
+    "gsr_std_z"
+  ],
+  "selected_features_univariate_stats": {
+    "hr_bpm": {
+      "f_score": 8.923838975422235,
+      "p_value": 0.0028173259184502736
+    },
+    "hr_bpm_z": {
+      "f_score": 0.3197689393294088,
+      "p_value": 0.5717513762365501
+    },
+    "hr_bpm_delta": {
+      "f_score": 0.32219888453798745,
+      "p_value": 0.5702940434323034
+    },
+    "hrv_rmssd": {
+      "f_score": 72.87188095207445,
+      "p_value": 1.4571842630839255e-17
+    },
+    "hrv_rmssd_z": {
+      "f_score": 0.3183330005060808,
+      "p_value": 0.5726160034716343
+    },
+    "hrv_rmssd_delta": {
+      "f_score": 0.0433510863503802,
+      "p_value": 0.8350672139739849
+    },
+    "resp_rate_bpm": {
+      "f_score": 2.1006006099013863,
+      "p_value": 0.14725325184894997
+    },
+    "resp_rate_bpm_z": {
+      "f_score": 0.5339715550794563,
+      "p_value": 0.4649484345934709
+    },
+    "resp_rate_bpm_delta": {
+      "f_score": 3.434661703416575,
+      "p_value": 0.06385288595257094
+    },
+    "resp_amp_z": {
+      "f_score": 3.520283008107623,
+      "p_value": 0.06063319541462968
+    },
+    "gsr_slope": {
+      "f_score": 14.520319292868246,
+      "p_value": 0.00013897247960518113
+    },
+    "gsr_slope_z": {
+      "f_score": 12.271591717037198,
+      "p_value": 0.0004606717096543094
+    },
+    "gsr_slope_delta": {
+      "f_score": 0.6813876782378941,
+      "p_value": 0.40911680232701264
+    },
+    "gsr_std_z": {
+      "f_score": 3.7235987699753377,
+      "p_value": 0.053659400835785076
+    }
+  },
+  "tree_split_features": [
+    "hr_bpm",
+    "hr_bpm_z",
+    "hr_bpm_delta",
+    "resp_rate_bpm",
+    "resp_rate_bpm_z",
+    "resp_rate_bpm_delta",
+    "gsr_slope",
+    "gsr_slope_delta"
+  ],
+  "exported_features": [
+    "hr_bpm",
+    "hr_bpm_z",
+    "hr_bpm_delta",
+    "hrv_rmssd",
+    "hrv_rmssd_z",
+    "hrv_rmssd_delta",
+    "resp_rate_bpm",
+    "resp_rate_bpm_z",
+    "resp_rate_bpm_delta",
+    "resp_amp_z",
+    "gsr_slope",
+    "gsr_slope_z",
+    "gsr_slope_delta",
+    "gsr_std_z"
+  ],
+  "exported_feature_index_map": {
+    "0": "hr_bpm",
+    "1": "hr_bpm_z",
+    "2": "hr_bpm_delta",
+    "3": "hrv_rmssd",
+    "4": "hrv_rmssd_z",
+    "5": "hrv_rmssd_delta",
+    "6": "resp_rate_bpm",
+    "7": "resp_rate_bpm_z",
+    "8": "resp_rate_bpm_delta",
+    "9": "resp_amp_z",
+    "10": "gsr_slope",
+    "11": "gsr_slope_z",
+    "12": "gsr_slope_delta",
+    "13": "gsr_std_z"
+  },
+  "full_fit_training_accuracy": 0.6653190434417788,
+  "tree_depth": 5,
+  "tree_n_leaves": 19,
+  "candidate_grid_summary": [
+    {
+      "config": {
+        "use_feature_selection": false,
+        "k": null,
+        "max_depth": 5,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001,
+        "random_state": 42
+      },
+      "accuracy": 0.4814447538044929,
+      "f1": 0.24180236448806602,
+      "confusion_matrix": [
+        [
+          10455,
+          11200
+        ],
+        [
+          2396,
+          2168
+        ]
+      ]
+    },
+    {
+      "config": {
+        "use_feature_selection": false,
+        "k": null,
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001,
+        "random_state": 42
+      },
+      "accuracy": 0.5079141080895534,
+      "f1": 0.23819083608880492,
+      "confusion_matrix": [
+        [
+          11300,
+          10355
+        ],
+        [
+          2547,
+          2017
+        ]
+      ]
+    },
+    {
+      "config": {
+        "use_feature_selection": false,
+        "k": null,
+        "max_depth": 5,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced",
+        "ccp_alpha": 0.002,
+        "random_state": 42
+      },
+      "accuracy": 0.4880430222357832,
+      "f1": 0.23685257831599296,
+      "confusion_matrix": [
+        [
+          10713,
+          10942
+        ],
+        [
+          2481,
+          2083
+        ]
+      ]
+    },
+    {
+      "config": {
+        "use_feature_selection": false,
+        "k": null,
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced",
+        "ccp_alpha": 0.002,
+        "random_state": 42
+      },
+      "accuracy": 0.48968305427361836,
+      "f1": 0.23542857142857143,
+      "confusion_matrix": [
+        [
+          10779,
+          10876
+        ],
+        [
+          2504,
+          2060
+        ]
+      ]
+    }
+  ],
+  "artifacts": {
+    "model": "outputs/flight_crew_physiological_data_for_crew_state_monitoring/model.joblib",
+    "cv_metrics": "outputs/flight_crew_physiological_data_for_crew_state_monitoring/cv_metrics.json",
+    "tree_rules": "outputs/flight_crew_physiological_data_for_crew_state_monitoring/tree_rules.txt",
+    "rust_code": "outputs/flight_crew_physiological_data_for_crew_state_monitoring/aegis_model.rs",
+    "c_code": "outputs/flight_crew_physiological_data_for_crew_state_monitoring/aegis_model.c"
+  }
+}

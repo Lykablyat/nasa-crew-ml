@@ -1,0 +1,555 @@
+{
+  "generated_at_utc": "2026-11-30T21:35:05.645601+00:00",
+  "dataset_id": "SIMULATED_astronaut_vitals",
+  "slug": "simulated_astronaut_vitals",
+  "is_simulated": true,
+  "warning": "WARNING: TRAINED ON SIMULATED TEST DATA \u2014 NOT FOR FLIGHT/CLINICAL USE",
+  "schema_type": "continuous_telemetry",
+  "cv_strategy": "LeaveOneGroupOut",
+  "group_column": "crew_id",
+  "n_samples": 2000,
+  "n_classes": 4,
+  "class_names": {
+    "0": "Nominal",
+    "1": "Hypoxia Risk",
+    "2": "Thermal Stress",
+    "3": "Cardiac/CO2 Strain"
+  },
+  "label_mapping": {
+    "Nominal": 0,
+    "Hypoxia Risk": 1,
+    "Thermal Stress": 2,
+    "Cardiac/CO2 Strain": 3
+  },
+  "winning_config": {
+    "use_feature_selection": false,
+    "k": null,
+    "max_depth": 4,
+    "min_samples_leaf": 5,
+    "class_weight": null,
+    "ccp_alpha": 0.0,
+    "random_state": 42
+  },
+  "aggregate_metrics": {
+    "accuracy": 0.9225,
+    "precision": 0.9232005468884981,
+    "recall": 0.9225,
+    "f1": 0.9222857558894986,
+    "confusion_matrix": [
+      [
+        930,
+        5,
+        23,
+        5
+      ],
+      [
+        20,
+        308,
+        12,
+        9
+      ],
+      [
+        32,
+        4,
+        311,
+        8
+      ],
+      [
+        19,
+        3,
+        15,
+        296
+      ]
+    ],
+    "f1_macro": 0.9114773515476318,
+    "mean_fold_accuracy": 0.9225,
+    "mean_fold_f1": 0.9222369250549376
+  },
+  "per_fold_metrics": [
+    {
+      "held_out_group": "SIM_C01",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.908,
+      "precision": 0.9086666666666666,
+      "recall": 0.908,
+      "f1": 0.9078482647296208,
+      "confusion_matrix": [
+        [
+          109,
+          1,
+          4,
+          2
+        ],
+        [
+          3,
+          38,
+          1,
+          2
+        ],
+        [
+          6,
+          0,
+          41,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          39
+        ]
+      ],
+      "f1_macro": 0.901951972009797,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 1
+    },
+    {
+      "held_out_group": "SIM_C02",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.916,
+      "precision": 0.9210117647058822,
+      "recall": 0.916,
+      "f1": 0.9144374756030682,
+      "confusion_matrix": [
+        [
+          120,
+          0,
+          1,
+          1
+        ],
+        [
+          3,
+          40,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          33,
+          3
+        ],
+        [
+          5,
+          0,
+          0,
+          36
+        ]
+      ],
+      "f1_macro": 0.9072826787172542,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 2
+    },
+    {
+      "held_out_group": "SIM_C03",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.928,
+      "precision": 0.929930487804878,
+      "recall": 0.928,
+      "f1": 0.9282501772687979,
+      "confusion_matrix": [
+        [
+          115,
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          37,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          41,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          39
+        ]
+      ],
+      "f1_macro": 0.9204702560765153,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 3
+    },
+    {
+      "held_out_group": "SIM_C04",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.924,
+      "precision": 0.9295709851551957,
+      "recall": 0.924,
+      "f1": 0.9251389728852307,
+      "confusion_matrix": [
+        [
+          115,
+          0,
+          5,
+          1
+        ],
+        [
+          1,
+          39,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          41,
+          1
+        ],
+        [
+          2,
+          1,
+          2,
+          36
+        ]
+      ],
+      "f1_macro": 0.9121218366936038,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 4
+    },
+    {
+      "held_out_group": "SIM_C05",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.924,
+      "precision": 0.9274393162393163,
+      "recall": 0.924,
+      "f1": 0.9235254790119314,
+      "confusion_matrix": [
+        [
+          120,
+          0,
+          1,
+          1
+        ],
+        [
+          5,
+          39,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          38,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          34
+        ]
+      ],
+      "f1_macro": 0.9095820179251374,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 5
+    },
+    {
+      "held_out_group": "SIM_C06",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.956,
+      "precision": 0.9566767661465434,
+      "recall": 0.956,
+      "f1": 0.956212678163635,
+      "confusion_matrix": [
+        [
+          117,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          41,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          41,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          40
+        ]
+      ],
+      "f1_macro": 0.9516536409777825,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 6
+    },
+    {
+      "held_out_group": "SIM_C07",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.896,
+      "precision": 0.8951452991452992,
+      "recall": 0.896,
+      "f1": 0.8945765920826161,
+      "confusion_matrix": [
+        [
+          116,
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          35,
+          3,
+          3
+        ],
+        [
+          3,
+          2,
+          39,
+          2
+        ],
+        [
+          4,
+          0,
+          3,
+          34
+        ]
+      ],
+      "f1_macro": 0.8720345891106575,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 7
+    },
+    {
+      "held_out_group": "SIM_C08",
+      "n_train": 1750,
+      "n_test": 250,
+      "accuracy": 0.928,
+      "precision": 0.928372,
+      "recall": 0.928,
+      "f1": 0.9279057606946003,
+      "confusion_matrix": [
+        [
+          118,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          39,
+          1,
+          2
+        ],
+        [
+          4,
+          0,
+          37,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          38
+        ]
+      ],
+      "f1_macro": 0.9151129110575218,
+      "selected_features_k": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "tree_split_features": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "core_temp_c",
+        "cabin_co2_mmhg"
+      ],
+      "fold": 8
+    }
+  ],
+  "selected_features_k": [
+    "heart_rate_bpm",
+    "spo2_pct",
+    "core_temp_c",
+    "cabin_co2_mmhg"
+  ],
+  "selected_features_univariate_stats": {
+    "heart_rate_bpm": {
+      "f_score": 674.3380498100834,
+      "p_value": 1.1278652723919637e-302
+    },
+    "spo2_pct": {
+      "f_score": 1619.4622555551632,
+      "p_value": 0.0
+    },
+    "core_temp_c": {
+      "f_score": 961.1855245445918,
+      "p_value": 0.0
+    },
+    "cabin_co2_mmhg": {
+      "f_score": 1356.9424164678258,
+      "p_value": 0.0
+    }
+  },
+  "tree_split_features": [
+    "heart_rate_bpm",
+    "spo2_pct",
+    "core_temp_c",
+    "cabin_co2_mmhg"
+  ],
+  "exported_features": [
+    "heart_rate_bpm",
+    "spo2_pct",
+    "core_temp_c",
+    "cabin_co2_mmhg"
+  ],
+  "exported_feature_index_map": {
+    "0": "heart_rate_bpm",
+    "1": "spo2_pct",
+    "2": "core_temp_c",
+    "3": "cabin_co2_mmhg"
+  },
+  "full_fit_training_accuracy": 0.928,
+  "tree_depth": 4,
+  "tree_n_leaves": 12,
+  "candidate_grid_summary": [
+    {
+      "config": {
+        "use_feature_selection": false,
+        "k": null,
+        "max_depth": 4,
+        "min_samples_leaf": 5,
+        "class_weight": null,
+        "ccp_alpha": 0.0,
+        "random_state": 42
+      },
+      "accuracy": 0.9225,
+      "f1": 0.9222857558894986,
+      "confusion_matrix": [
+        [
+          930,
+          5,
+          23,
+          5
+        ],
+        [
+          20,
+          308,
+          12,
+          9
+        ],
+        [
+          32,
+          4,
+          311,
+          8
+        ],
+        [
+          19,
+          3,
+          15,
+          296
+        ]
+      ]
+    }
+  ],
+  "artifacts": {
+    "model": "outputs/SIMULATED_astronaut_vitals/model.joblib",
+    "cv_metrics": "outputs/SIMULATED_astronaut_vitals/cv_metrics.json",
+    "tree_rules": "outputs/SIMULATED_astronaut_vitals/tree_rules.txt",
+    "rust_code": "outputs/SIMULATED_astronaut_vitals/SIMULATED_aegis_model.rs",
+    "c_code": "outputs/SIMULATED_astronaut_vitals/SIMULATED_aegis_model.c"
+  }
+}

@@ -1,0 +1,41 @@
+# WARNING: TRAINED ON SIMULATED TEST DATA — NOT FOR FLIGHT/CLINICAL USE
+# Aegis-Bio Decision Tree Rules — SIMULATED_astronaut_vitals
+# Config: feature_selection=False (k=None), max_depth=4, min_samples_leaf=5, random_state=42
+# Active tree split features (4): heart_rate_bpm, spo2_pct, core_temp_c, cabin_co2_mmhg
+# Exported input vector (4): heart_rate_bpm, spo2_pct, core_temp_c, cabin_co2_mmhg
+# Classes: Nominal (0), Hypoxia Risk (1), Thermal Stress (2), Cardiac/CO2 Strain (3)
+
+|--- spo2_pct <= 93.5890
+|   |--- cabin_co2_mmhg <= 4.2815
+|   |   |--- heart_rate_bpm <= 111.3880
+|   |   |   |--- core_temp_c <= 37.8585
+|   |   |   |   |--- class: Hypoxia Risk (1)
+|   |   |   |--- core_temp_c >  37.8585
+|   |   |   |   |--- class: Hypoxia Risk (1)
+|   |   |--- heart_rate_bpm >  111.3880
+|   |   |   |--- core_temp_c <= 37.0075
+|   |   |   |   |--- class: Hypoxia Risk (1)
+|   |   |   |--- core_temp_c >  37.0075
+|   |   |   |   |--- class: Hypoxia Risk (1)
+|   |--- cabin_co2_mmhg >  4.2815
+|   |   |--- class: Cardiac/CO2 Strain (3)
+|--- spo2_pct >  93.5890
+|   |--- cabin_co2_mmhg <= 3.4395
+|   |   |--- core_temp_c <= 37.5950
+|   |   |   |--- heart_rate_bpm <= 95.1780
+|   |   |   |   |--- class: Nominal (0)
+|   |   |   |--- heart_rate_bpm >  95.1780
+|   |   |   |   |--- class: Thermal Stress (2)
+|   |   |--- core_temp_c >  37.5950
+|   |   |   |--- core_temp_c <= 37.8450
+|   |   |   |   |--- class: Thermal Stress (2)
+|   |   |   |--- core_temp_c >  37.8450
+|   |   |   |   |--- class: Thermal Stress (2)
+|   |--- cabin_co2_mmhg >  3.4395
+|   |   |--- core_temp_c <= 38.0395
+|   |   |   |--- heart_rate_bpm <= 83.5735
+|   |   |   |   |--- class: Cardiac/CO2 Strain (3)
+|   |   |   |--- heart_rate_bpm >  83.5735
+|   |   |   |   |--- class: Cardiac/CO2 Strain (3)
+|   |   |--- core_temp_c >  38.0395
+|   |   |   |--- class: Thermal Stress (2)

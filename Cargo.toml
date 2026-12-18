@@ -1,0 +1,9 @@
+[package]
+name = "aegis_bio_models"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency #![no_std] Decision Tree models exported by the Aegis-Bio nasaml pipeline"
+
+[lib]
+name = "aegis_bio_models"
+path = "outputs/lib.rs"
